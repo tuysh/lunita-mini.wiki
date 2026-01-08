@@ -12,3 +12,5 @@ El proyecto Lunita nace con la intención de acercar la relación entre los usua
 No se busca desarrollar una IA que, a partir de datos precisos, proporcione predicciones reales sobre la persona, por el contrario, se busca que sus pronósticos sean irracionales, Lunita intenta ofrecer respuestas improbables pero siempre con un tono cálido y amable.
 
 > “Prefiero fallar al predecir, haciéndote sonreír, antes que acertar con frialdad.” — Lunita
+
+[Uso Básico] (wiki/Guía-de-uso)
