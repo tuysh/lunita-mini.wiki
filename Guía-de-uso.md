@@ -42,4 +42,36 @@ configuracion = ConfigurarEstrellas(token="tu_token_de_groq")
 * **`historial`** (Opcional): Permite cargar una conversación previa para mantener el contexto.
 * **`instrucciones_adicionales`** (Opcional): ¿Quieres que Lunita sea una experta cocinera o una asistente formal? Aquí puedes añadirle reglas extra o forma de actuar.
 
-### 
+### Iniciar una Sesión
+
+Una vez que tengas lista tu configuración, es momento de hablar con Lunita usando la clase Sesion. Esta clase se encarga de gestionar el flujo de la charla y mantener la memoria de lo que han platicado.
+
+```python
+from lunita import ConfigurarEstrellas, Sesion
+
+# 1. Preparamos los ajustes
+configuracion = ConfigurarEstrellas(token="tu_token_aqui", modo="avanzado")
+
+# 2. Iniciamos la sesión
+sesion = Sesion(configuracion=configuracion)
+
+# 3. ¡A platicar!
+respuesta = sesion.predecir("¿Qué tal tu día, Lunita?")
+print(respuesta)
+```
+
+#### Métodos y propiedades clave:
+
+* `predecir(entrada: str)`: Es el método principal para enviar mensajes. Envía tu texto a Lunita y espera a que ella responda.
+  * **Retorno**: Devuelve un string con la respuesta de Lunita.
+  * **Errores**: Si algo sale mal (problemas de conexión o de API), Lunita lanzará un error descriptivo para que sepas qué pasó.
+
+* `historial`: Es una propiedad que te permite asomarte a la memoria de la sesión actual.
+  * Devuelve una lista con todos los mensajes intercambiados (tanto los tuyos como los de Lunita) en el formato oficial de mensajes.
+  * Útil para guardar la conversación y retomarla después.
+
+Por ejemplo, si quisieras contar el número de mensajes:
+
+```python
+print(f"Llevamos {len(sesion.historial)} mensajes intercambiados.")
+```
