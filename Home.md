@@ -13,4 +13,4 @@ No se busca desarrollar una IA que, a partir de datos precisos, proporcione pred
 
 > “Prefiero fallar al predecir, haciéndote sonreír, antes que acertar con frialdad.” — Lunita
 
-[Uso Básico] (wiki/Guía-de-uso)
+[Uso Básico](wiki/Guía-de-uso)
