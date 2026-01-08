@@ -1,7 +1,8 @@
 # ¡Bienvenido a la wiki de Lunita!
 
-<img width="100" alt="Nuevo Logo" src="https://github.com/user-attachments/assets/63e6839d-5371-4e3a-b608-2c26ec04f18c"/>
-
+<p align="center">
+  <img width="100" alt="Nuevo Logo" src="https://github.com/user-attachments/assets/63e6839d-5371-4e3a-b608-2c26ec04f18c"/>
+</p>
 En esta wiki podrás encontrar cosas relacionadas para usar el paquete, como funciona, etc.
 
 ## ¿Qué es Lunita?
