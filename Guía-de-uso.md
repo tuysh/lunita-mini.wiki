@@ -75,3 +75,35 @@ Por ejemplo, si quisieras contar el número de mensajes:
 ```python
 print(f"Llevamos {len(sesion.historial)} mensajes intercambiados.")
 ```
+
+### Sesión Asíncrona (Streaming 🔮)
+
+Si estás construyendo una aplicación web, un bot de chat o simplemente no quieres que tu programa se quede congelado esperando, la `SesionAsincrona` es tu mejor amiga. Esta clase permite que Lunita te responda "en vivo", entregándote fragmentos de su predicción conforme los va imaginando.
+
+```python
+import asyncio
+from lunita import ConfigurarEstrellas, SesionAsincrona
+
+async def chat():
+    # 1. Configuramos a Lunita
+    config = ConfigurarEstrellas(token="tu-token", modo="avanzado")
+    
+    # 2. Iniciamos la sesión asíncrona
+    sesion = SesionAsincrona(configuracion=config)
+    
+    print("🔮 Lunita está consultando su bola de cristal...")
+    
+    # 3. ¡Streaming en vivo! 
+    # Usamos 'async for' para recibir la respuesta poco a poco
+    async for fragmento in sesion.predecir_en_vivo("¿Qué me depara el futuro?"):
+        print(fragmento, end="", flush=True)
+
+# Ejecutar el evento asíncrono
+asyncio.run(chat())
+```
+
+#### ¿Qué hace especial a esta sesión?
+
+* `predecir_en_vivo(entrada: str)`: A diferencia del método normal, este es un generador asíncrono. No te devuelve el texto completo de golpe, sino que te va "cediendo" (`yield`) cada pedacito de la respuesta en tiempo real.
+* **Fluidez**: Es ideal para interfaces de usuario donde quieres que el texto aparezca gradualmente, ¡tal como lo hace ChatGPT!
+* **Historial Inteligente**: Aunque la respuesta llegue por partes, Lunita es muy lista y, al terminar de hablar, guarda la respuesta completa en su `historial `automáticamente para que la conversación no pierda el hilo.
