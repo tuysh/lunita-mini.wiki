@@ -13,4 +13,8 @@ No se busca desarrollar una IA que, a partir de datos precisos, proporcione pred
 
 > “Prefiero fallar al predecir, haciéndote sonreír, antes que acertar con frialdad.” — Lunita
 
-[Uso Básico](wiki/Guía-de-uso)
+### ¿Por dónde empiezo?
+
+1. **[Guía de Uso](Guía-de-uso)**: Aprende lo básico para invocar a Lunita.
+2. **[Ejemplos Prácticos](Ejemplos)**: Copia y pega código que funciona.
+3. **[Ayuda Mágica](Ayuda)**: ¿Errores raros? Aquí te decimos qué pasan.
