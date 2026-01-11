@@ -38,9 +38,11 @@ configuracion = ConfigurarEstrellas(token="tu_token_de_groq")
 #### Parámetros disponibles:
 
 * **`token`** (Obligatorio): Tu API Key de Groq.
-* **`modo`** (Opcional): Define qué modelo utilizar. Opciones: `normal` o `avanzado`.
-* **`historial`** (Opcional): Permite cargar una conversación previa para mantener el contexto.
-* **`instrucciones_adicionales`** (Opcional): ¿Quieres que Lunita sea una experta cocinera o una asistente formal? Aquí puedes añadirle reglas extra o forma de actuar.
+* **`modelo`** (Opcional): El modelo de Groq a utilizar (ej. `openai/gpt-oss-120b`).
+* **`instrucciones_adicionales`** (Opcional): Personaliza la personalidad de Lunita.
+* **`historial`** (Opcional): Lista de mensajes previos.
+* **`max_mensajes`** (Opcional): Límite de mensajes a guardar (default: 15).
+* **`temperatura`** (Opcional): Nivel de creatividad (default: 1.1).
 
 ### Iniciar una Sesión
 
@@ -50,7 +52,7 @@ Una vez que tengas lista tu configuración, es momento de hablar con Lunita usan
 from lunita import ConfigurarEstrellas, Sesion
 
 # 1. Preparamos los ajustes
-configuracion = ConfigurarEstrellas(token="tu_token_aqui", modo="avanzado")
+configuracion = ConfigurarEstrellas(token="tu_token_aqui", modelo="llama-3.1-70b-versatile")
 
 # 2. Iniciamos la sesión
 sesion = Sesion(configuracion=configuracion)
@@ -86,7 +88,7 @@ from lunita import ConfigurarEstrellas, SesionAsincrona
 
 async def chat():
     # 1. Configuramos a Lunita
-    config = ConfigurarEstrellas(token="tu-token", modo="avanzado")
+    config = ConfigurarEstrellas(token="tu-token")
     
     # 2. Iniciamos la sesión asíncrona
     sesion = SesionAsincrona(configuracion=config)
@@ -95,15 +97,46 @@ async def chat():
     
     # 3. ¡Streaming en vivo! 
     # Usamos 'async for' para recibir la respuesta poco a poco
-    async for fragmento in sesion.predecir_en_vivo("¿Qué me depara el futuro?"):
+    async for fragmento in sesion.predecir("¿Qué me depara el futuro?"):
         print(fragmento, end="", flush=True)
 
 # Ejecutar el evento asíncrono
 asyncio.run(chat())
 ```
 
-#### ¿Qué hace especial a esta sesión?
+### Recetas de Personalidad 🍲
 
-* `predecir_en_vivo(entrada: str)`: A diferencia del método normal, este es un generador asíncrono. No te devuelve el texto completo de golpe, sino que te va "cediendo" (`yield`) cada pedacito de la respuesta en tiempo real.
-* **Fluidez**: Es ideal para interfaces de usuario donde quieres que el texto aparezca gradualmente, ¡tal como lo hace ChatGPT!
-* **Historial Inteligente**: Aunque la respuesta llegue por partes, Lunita es muy lista y, al terminar de hablar, guarda la respuesta completa en su `historial `automáticamente para que la conversación no pierda el hilo.
+¿No sabes qué poner en `instrucciones_adicionales`? Prueba estas combinaciones rápidas para cambiarle el humor a Lunita:
+
+**1. La Tarotista Dramática**
+Perfecta para lecturas de cartas simuladas.
+```python
+config = ConfigurarEstrellas(
+    token="...",
+    temperatura=1.4, # Muy creativa
+    instrucciones_adicionales="Eres una tarotista dramática. Inventa cartas que no existen."
+)
+```
+
+**2. La Amiga Intensa**
+Para cuando quieres mucho texto y emojis.
+```python
+config = ConfigurarEstrellas(
+    token="...",
+    temperatura=1.0,
+    instrucciones_adicionales="Usa MUCHOS emojis y escribe mensajes largos y emocionados."
+)
+```
+
+**3. Modo "Casi" Serio**
+Si necesitas respuestas un poco más directas (aunque Lunita siempre será Lunita).
+```python
+config = ConfigurarEstrellas(
+    token="...",
+    temperatura=0.6, # Menos alucinaciones
+    instrucciones_adicionales="Sé breve. Intenta acertar aunque seas torpe."
+)
+```
+
+---
+[Siguiente paso: Mira los Ejemplos Prácticos 👉](Ejemplos)
